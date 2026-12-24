@@ -2,6 +2,8 @@
 
 > C-safe native library example for the Calcit runtime.
 
+在线浏览源码（Calcit Viewer）：[calcit-lang/dylib-workflow](https://repo.calcit-lang.org/calcit-viewer/?repo=calcit-lang/dylib-workflow)（基于本模板创建项目后，请将链接中的 `?repo=<owner>/<repo>` 替换为你的仓库）
+
 使用者影响：模板配对 Calcit **0.66.0**；复制模板后应同步
 CLI 并用原锁文件重新构建本机 dylib。返回值改用受检 Bool 解码，保留原有失败提示；
 不改变 Rust 源码、Cargo/lock、共享 FFI 依赖或 C-safe ABI。
