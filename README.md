@@ -4,6 +4,13 @@
 
 在线浏览源码（Calcit Viewer）：<a href="https://repo.calcit-lang.org/calcit-viewer/?repo=calcit-lang/dylib-workflow" target="_blank" rel="noopener noreferrer">calcit-lang/dylib-workflow</a>（基于本模板创建项目后，请将链接中的 `?repo=<owner>/<repo>` 替换为你的仓库）
 
+### 架构定位（状态：`template`）
+
+`dylib-workflow` 是面向 **OS / 硬件 / 本地系统库绑定的 C-ABI 原生插件工程模板**（仓库状态：`template`，不随业务功能迭代版本号；维护更新直接合入 `main`，使用方通过复制或 fork 当前 `main` 创建项目）：
+
+- **本模板适用场景（OS 绑定 C-ABI `cdylib`）**：需要直接访问操作系统内核、硬件设备或平台原生库的插件，例如窗口与 GPU 渲染（[`calcit-paint`](https://github.com/calcit-lang/calcit-paint)）、文件系统监听（[`calcit-fswatch`](https://github.com/calcit-lang/calcit-fswatch)）、系统剪贴板（[`calcit-clipboard`](https://github.com/calcit-lang/calcit-clipboard)）及原始 TCP/TLS 套接字。此类插件在目标平台通过 `./build.sh` 构建 `*.{dylib,so}`，并基于 `calcit_native_ffi` 的 C-safe buffer protocol v1 导出符号。
+- **可移植计算插件推荐路线（WASI 0.3 / WIT Component）**：对于纯计算或跨平台可移植的解析器、编解码、密码学与文本处理插件，若希望消费方无需在本地安装 `rustc` 或运行 `build.sh`，即可同时在 `calcit wasi`（静态 `wasm-compose` 组合）与 `calcit` Native（通过可选 `calcit_wasmtime` 自动桥接）运行，推荐使用 **WASI 0.3 / WIT Component** 模块工作流：`wit/*.wit` 定义接口 -> `calcit-bindgen import-wit` 生成强类型 `defwasm-import` 绑定 -> 预构建 Component 并在 `deps.cirru` 的 `:wasi-components` 中登记路径与 SHA-256 摘要（参考 [`calcit-lang/calcit-regex`](https://github.com/calcit-lang/calcit-regex) 与 [`calcit-lang/calcit.std`](https://github.com/calcit-lang/calcit.std)）。
+
 使用者影响：模板配对 Calcit **0.66.0**；复制模板后应同步
 CLI 并用原锁文件重新构建本机 dylib。返回值改用受检 Bool 解码，保留原有失败提示；
 不改变 Rust 源码、Cargo/lock、共享 FFI 依赖或 C-safe ABI。
